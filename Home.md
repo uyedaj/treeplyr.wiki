@@ -648,11 +648,10 @@ treedply(td, list("K" = phytools::phylosig(phy, getVector(dat, X1), "K"),
 ## [1] -48.07617
 ```
 
-### *forceFactor* & *forceNumeric*
-We can also use the function *tdapply* which calls the *apply* function, but allows inclusion of the phylogeny. This can be useful for 
-applying the same function over every column in our dataset. First though, we can use the functions *forceNumeric* and *forceFactor* to 
-make sure that every column is of a type that can be analyzed by a function like *phenogram* or *phylosig*.  These functions to force 
-the traits in the treedata object to be a factor or a continuous data, dropping those that cannot be converted. 
+### *forceNumeric* & *forceFactor*
+The functions *forceNumeric* and *forceFactor* can be used to 
+make sure that every column is of a type that can be analyzed by a function like *phenogram* or *phylosig*.  These functions force 
+the traits in the treedata object to be continuous data or a factor, respectively, dropping those that cannot be converted. 
 
 ```r
 tdDiscrete <- forceFactor(td)
@@ -684,6 +683,8 @@ tdNumeric <- filter(tdNumeric, !is.na(XNA1))
 ```
 
 ### *tdapply*
+We can also use the function *tdapply* which calls the *apply* function, but allows inclusion of the phylogeny. This can be useful for 
+applying the same function over every column in our dataset. 
 Then we can apply a function like *phenogram* to plot all the data:
 
 ```r
