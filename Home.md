@@ -727,6 +727,8 @@ td %>% filter(., !is.na(XNA1)) %>% forceNumeric(.) %>% tdapply(., 2, phytools::p
 ## 0.04615520 0.12933582 0.05012148 0.12608836 0.02233654 0.04680584
 ```
 
+### *treeply*
+
 You can manipulate the tree as well, using the function *treeply*, which is meant for simple operations on the tree alone that may 
 or may not change the number of tips. For example, let's use the *geiger* function *rescale.phylo* to rescale the branches according 
 to an OU model with an alpha value of 10. 
