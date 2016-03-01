@@ -205,8 +205,8 @@ select(td, 1, 4, 6)
 ```
 
 ### *filter*
-We can also use the filter function allows us to select only those rows that meet a specific critierion. 
-Multiple criteria can be used to limit the dataset even more. note that as the dataset is filtered, the tree
+The filter function allows us to select only those rows that meet a specific critierion. 
+Multiple criteria can be used to limit the dataset even more. Note that as the dataset is filtered, the tree
 is automatically pruned to reflect the datasets represented.
 
 ```r
