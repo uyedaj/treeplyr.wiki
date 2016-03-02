@@ -45,7 +45,7 @@ head(dat)
 ## 6  0.5584864 -0.7508190 -1.0479844   s6 World  0 0.3   NA
 ```
 
-Notice that the dataset we have created has a mix of trait types, with both discrete and continuous characters, some data with missing data,
+Notice that the dataset we have created has a mix of trait types, with both discrete and continuous characters, some traits with missing data,
 and species names buried in the middle of the data matrix. The function *make.treedata* will search the data table for the column with 
 the most matches to the tree, and automatically use this column for matching. It will also search the rownames. Either way, the command is
 quite simple:
@@ -97,7 +97,7 @@ summary(td)
 
 ## II. The Basics: Reorder, Select, Filter, & Mutate
 ### *reorder*
-The treedata object itself is made up of a list of two elements *$phy* giving the tree and *$dat* providing in the data. One operation
+The treedata object itself is made up of a list of two elements *$phy* giving the tree and *$dat* provided in the data. One operation
 that is relatively common is changing the ordering of the phylogeny. It's important to maintain a match between the tree and the data. 
 
 ```r
