@@ -534,9 +534,30 @@ select(td, matches("NA"))
 ```
 
 ```
-## Error: All select() inputs must resolve to integer column positions.
-## The following do not:
-## *  matches("NA")
+## $phy 
+## 
+## Phylogenetic tree with 40 tips and 39 internal nodes.
+## 
+## Tip labels:
+## 	s1, s2, s3, s4, s5, s6, ...
+## 
+## Rooted; includes branch lengths.
+## 
+## $dat 
+## # A tibble: 40 x 1
+##     XNA1
+##    <dbl>
+## 1     NA
+## 2     NA
+## 3     NA
+## 4     NA
+## 5     NA
+## 6     NA
+## 7     NA
+## 8     NA
+## 9     NA
+## 10    NA
+## # ... with 30 more rows
 ```
 
 ```r
@@ -554,8 +575,7 @@ select(td, contains("NA"))
 ## Rooted; includes branch lengths.
 ## 
 ## $dat 
-## Source: local data frame [40 x 1]
-## 
+## # A tibble: 40 x 1
 ##     XNA1
 ##    <dbl>
 ## 1     NA
@@ -568,7 +588,7 @@ select(td, contains("NA"))
 ## 8     NA
 ## 9     NA
 ## 10    NA
-## ..   ...
+## # ... with 30 more rows
 ```
 
 ```r
@@ -586,8 +606,7 @@ select(td, which(sapply(td$dat, type_sum)=="int"))
 ## Rooted; includes branch lengths.
 ## 
 ## $dat 
-## Source: local data frame [40 x 1]
-## 
+## # A tibble: 40 x 1
 ##       D2
 ##    <int>
 ## 1      1
@@ -600,7 +619,7 @@ select(td, which(sapply(td$dat, type_sum)=="int"))
 ## 8      0
 ## 9      0
 ## 10     1
-## ..   ...
+## # ... with 30 more rows
 ```
 
 Or dropping columns:
@@ -610,7 +629,30 @@ select(td, -matches("NA"))
 ```
 
 ```
-## Error in -matches("NA"): invalid argument to unary operator
+## $phy 
+## 
+## Phylogenetic tree with 40 tips and 39 internal nodes.
+## 
+## Tip labels:
+## 	s1, s2, s3, s4, s5, s6, ...
+## 
+## Rooted; includes branch lengths.
+## 
+## $dat 
+## # A tibble: 40 x 6
+##            X1          X2         X3     D1    D2    D3
+##         <dbl>       <dbl>      <dbl> <fctr> <int> <dbl>
+## 1  -0.5425200 -1.91435943 -0.1771040  World     1   0.3
+## 2   1.2078678  1.17658331  0.4020118  Hello     0   2.3
+## 3   1.1604026 -1.66497244 -0.7317482  World     0   2.3
+## 4   0.7002136 -0.46353040  0.8303732  World     0   0.3
+## 5   1.5868335 -1.11592011 -1.2080828  World     0   0.3
+## 6   0.5584864 -0.75081900 -1.0479844  World     0   0.3
+## 7  -1.2765922  2.08716655  1.4411577  Hello     0   1.3
+## 8  -0.5732654  0.01739562 -1.0158475  Hello     0   1.3
+## 9  -1.2246126 -1.28630053  0.4119747  World     0   2.3
+## 10 -0.4734006 -1.64060553 -0.3810761  Hello     1   1.3
+## # ... with 30 more rows
 ```
 
 ```r
